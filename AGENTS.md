@@ -1,3 +1,9 @@
+# Commit ownership
+
+Only the user may create Git commits. Agents must not commit, amend commits,
+or perform operations that create or rewrite commits. Leave changes uncommitted
+for the user to review and commit themselves.
+
 # Website release agreement
 
 Follow README.md validation requirements and ../modelling/docs/releasing-sketch.md
