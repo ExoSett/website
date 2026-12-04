@@ -13,7 +13,7 @@
       <p>An architecture for reconfigurable modular buildings.</p>
 
       <p>
-        © 2026 ExoSett · Patent pending ·
+        © 2026 ExoSett® · Patent pending ·
         <a href="mailto:info@exosett.com">info@exosett.com</a>
       </p>
     </div>
