@@ -46,6 +46,14 @@ Do not edit generated output to fix errors: correct its source and rebuild.
 
 ## Validation details
 
+The footer is maintained once in `includes/footer.inc`. Each source page contains
+`<!-- include: footer -->`; `scripts/build_site.py` replaces that marker with the
+footer when assembling `_site`. Edit the include, not generated pages. The build
+requires one marker per page and rejects inline footers. The include is formatted
+as HTML and validated in the assembled pages; it is not published separately.
+Preview `_site` to see the complete footer: source pages opened directly do not
+render build-time includes. The copyright year remains explicitly maintained.
+
 The curated submenu definitions are maintained in `assets/js/navigation.js`.
 Each page contains only the four top-level section links, which work without
 JavaScript. The shared script adds accessible native submenu disclosures and

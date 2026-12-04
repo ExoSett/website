@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+FOOTER_MARKER = "<!-- include: footer -->"
 CLOUDFLARE_WEB_ANALYTICS = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fd72b63d8c184f29a57b810f6768059c"}'></script><!-- End Cloudflare Web Analytics -->"""
 
 
@@ -20,8 +22,20 @@ def arguments() -> argparse.Namespace:
 
 
 def ignored(_directory: str, names: list[str]) -> set[str]:
-    excluded = {".git", ".vscode", "_site", "__pycache__", ".DS_Store", "node_modules"}
+    excluded = {".git", ".vscode", "_site", "__pycache__", ".DS_Store", "node_modules", "includes"}
     return set(names) & excluded
+
+
+def add_shared_footer(output: Path) -> None:
+    footer = (ROOT / "includes" / "footer.inc").read_text(encoding="utf-8").strip()
+    if footer.count('<footer class="site-footer">') != 1 or footer.count("</footer>") != 1:
+        raise SystemExit("Expected exactly one site footer in includes/footer.inc")
+    for page in output.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        if html.count(FOOTER_MARKER) != 1 or re.search(r"<footer\b", html):
+            raise SystemExit(f"Expected exactly one shared footer marker and no inline footer in {page}")
+        html = html.replace(FOOTER_MARKER, footer.replace("\n", "\n    "))
+        page.write_text(html, encoding="utf-8")
 
 
 def add_cloudflare_web_analytics(output: Path) -> None:
@@ -53,6 +67,7 @@ def main() -> int:
     if output.exists():
         shutil.rmtree(output)
     shutil.copytree(ROOT, output, ignore=ignored)
+    add_shared_footer(output)
     add_cloudflare_web_analytics(output)
 
     assets = output / "design" / "sketch" / "assets"

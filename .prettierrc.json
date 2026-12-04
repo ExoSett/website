@@ -1,3 +1,4 @@
 {
-  "plugins": ["@awmottaz/prettier-plugin-void-html"]
+  "plugins": ["@awmottaz/prettier-plugin-void-html"],
+  "overrides": [{ "files": "*.inc", "options": { "parser": "html" } }]
 }

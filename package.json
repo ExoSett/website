@@ -2,8 +2,8 @@
   "name": "exosett-website",
   "private": true,
   "scripts": {
-    "format": "prettier --write \"**/*.{html,css}\"",
-    "format:check": "prettier --check \"**/*.{html,css}\"",
+    "format": "prettier --write \"**/*.{html,css,inc}\"",
+    "format:check": "prettier --check \"**/*.{html,css,inc}\"",
     "check": "npm run format:check && python3 scripts/validate.py && python3 scripts/validate_w3c.py --report /tmp/exosett-w3c.json",
     "check:built": "npm run format:check && python3 _site/scripts/validate.py && python3 scripts/validate_w3c.py --root _site --report /tmp/exosett-w3c-built.json"
   },
