@@ -29,6 +29,7 @@ const navigationMenus = {
   ],
   About: [
     ["Why are we here?", "/about/"],
+    ["Scope and limitations", "/about/scope-and-limitations/"],
     ["Value Proposition", "/about/value-proposition/"],
     ["Research and Reading", "/about/research-and-reading/"],
     [

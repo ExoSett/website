@@ -11,6 +11,7 @@
 
     <div class="site-footer__details">
       <p>An architecture for reconfigurable modular buildings.</p>
+      <p><a href="/about/scope-and-limitations/">Scope and limitations</a></p>
 
       <p>
         © 2026 ExoSett® · Patent pending ·
