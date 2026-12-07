@@ -10,8 +10,15 @@
     </a>
 
     <div class="site-footer__details">
-      <p>An architecture for reconfigurable modular buildings.</p>
-      <p><a href="/about/scope-and-limitations/">Scope and limitations</a></p>
+      <p>
+        An architecture for reconfigurable modular buildings
+        <span class="site-footer__scope"
+          >·
+          <a href="/about/scope-and-limitations/"
+            >Scope and limitations</a
+          ></span
+        >
+      </p>
 
       <p>
         © 2026 ExoSett® · Patent pending ·

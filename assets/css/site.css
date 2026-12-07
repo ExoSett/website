@@ -792,6 +792,10 @@ a {
   margin-top: 8px;
 }
 
+.site-footer__scope {
+  white-space: nowrap;
+}
+
 .site-footer__details a {
   color: var(--colour-background);
   text-underline-offset: 0.2em;
