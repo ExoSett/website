@@ -162,8 +162,68 @@
           These distinctions support component replacement, maintenance and
           reuse. They form the basis of ExoSett’s developing information model,
           whose XML prototype implements a limited part of the wider design
-          intent.
+          intent. Detailed XML mechanisms for requirements, evidence and
+          assessment remain to be developed.
         </p>
+      </section>
+      <section class="site-section" aria-labelledby="conformity-heading">
+        <div class="site-section__header">
+          <h2 id="conformity-heading">
+            Requirements, evidence, assessment and acceptance
+          </h2>
+        </div>
+        <div class="prose">
+          <p>
+            <strong
+              >Conformity should not merely be achievable; it should be
+              demonstrable throughout the life of a building and its
+              components.</strong
+            >
+          </p>
+          <dl class="conformity-concepts">
+            <div>
+              <dt>Requirement</dt>
+              <dd>
+                What must be satisfied, for an identified subject and
+                circumstances.
+              </dd>
+            </div>
+            <div>
+              <dt>Evidence</dt>
+              <dd>
+                Relevant observations, measurements, test results, certificates,
+                reports or other information.
+              </dd>
+            </div>
+            <div>
+              <dt>Assessment</dt>
+              <dd>
+                A conclusion reached by evaluating evidence against the
+                applicable requirements.
+              </dd>
+            </div>
+            <div>
+              <dt>Acceptance or approval</dt>
+              <dd>
+                A decision made by a responsible party acting within their
+                authority, for a stated purpose and scope.
+              </dd>
+            </div>
+          </dl>
+          <p>
+            These distinctions apply to manufacturing tolerances, structural and
+            fire performance, installation, commissioning, maintenance and
+            suitability for reuse. Evidence may be missing, inconclusive,
+            conflicting or unfavourable. A favourable engineering assessment
+            does not by itself give permission to proceed; acceptance or
+            regulatory approval may require a separate decision.
+          </p>
+          <p>
+            A collection of favourable reports does not establish that every
+            applicable requirement has been addressed. The scope of an
+            assessment and any unresolved requirements must remain clear.
+          </p>
+        </div>
       </section>
       <section class="site-section" aria-labelledby="class-heading">
         <div class="site-section__header">
@@ -185,6 +245,13 @@
             subject, such as a beam definition or pod interface, without
             defining an entire building. Combining such documents does not by
             itself establish a complete or approved design.
+          </p>
+          <p>
+            Where appropriate, the class defines or imports verification
+            methods, inspection requirements, acceptance criteria and
+            maintenance and reuse requirements. It can also reference evidence
+            qualifying a design; that evidence does not establish conformity of
+            every manufactured item or installation.
           </p>
           <p>
             For example, a class could define pod dimensions and the interfaces
@@ -210,7 +277,11 @@
             revision adopted as its design basis and records its own
             configuration: which components occupy its positions, site-specific
             information, modifications, assessed conformity, deviations and
-            supporting approvals.
+            supporting approvals. It records or references evidence, assessments
+            and applicable acceptance decisions for that building and
+            configuration at a particular time, including commissioning,
+            installed interfaces and maintenance outcomes. It also identifies
+            additional site-, use- or project-specific requirements.
           </p>
           <p>
             Several buildings can use the same design definitions while having
@@ -232,7 +303,8 @@
             or beam. Its <strong>Component Instance Document</strong> identifies
             the item and its class definition and revision, and records its
             manufacture, inspection, condition, installation, removal, storage,
-            repair and reuse with supporting evidence.
+            repair, refurbishment and reuse with supporting evidence,
+            assessments and applicable acceptance decisions.
           </p>
           <p>
             Two components made to the same definition can have different
@@ -288,7 +360,85 @@
             approval are distinct. A valid XML document, a resolved reference or
             membership of a class does not establish compliance or suitability.
             Evidence and approvals must relate to the relevant design revision,
-            physical component, configuration and intended use.
+            physical subject, configuration and intended use. Evidence and
+            assessments should identify the exact immutable requirement
+            definitions, their scope, provenance and relevant circumstances.
+            Evidence collected against an earlier requirement does not silently
+            become proof of conformity with a materially revised one.
+          </p>
+          <p>
+            A report can be retained once and referenced from several building
+            or component records, identifying what it supports in each context.
+            Evidence of correct engagement of a pod restraint concerns a
+            particular installation. Removing and reinstalling the same pod
+            creates a new installation situation requiring appropriate
+            verification.
+          </p>
+          <p>
+            A component’s manufacturing, inspection and repair history can
+            accompany it to another building. The destination’s requirements and
+            conditions still need assessment and any necessary acceptance;
+            earlier acceptance does not transfer automatically.
+          </p>
+          <p>
+            An old inspection does not establish present condition indefinitely.
+            Time limits, later adverse findings and superseded or withdrawn
+            decisions must remain visible when assessing current suitability,
+            while earlier records retain their historical meaning.
+          </p>
+        </div>
+      </section>
+      <section class="site-section" aria-labelledby="presentation-heading">
+        <div class="site-section__header">
+          <h2 id="presentation-heading">
+            Information and presentation are independent
+          </h2>
+        </div>
+        <div class="prose">
+          <p>
+            <strong
+              >The ExoSett documents collectively constitute the database.
+              Rendering and presentation are orthogonal to that
+              database.</strong
+            >
+            The documents, their relationships and referenced evidence hold the
+            information; different applications present the parts their users
+            need.
+          </p>
+          <ul>
+            <li>
+              A structural engineer may need specifications and structural
+              assessments.
+            </li>
+            <li>
+              A manufacturer may need component definitions, interface
+              requirements and manufacturing acceptance criteria.
+            </li>
+            <li>
+              A site operative may need installation instructions and
+              verification procedures.
+            </li>
+            <li>
+              An inspector may need inspection requirements, acceptance criteria
+              and previous results.
+            </li>
+            <li>
+              A building manager may need maintenance requirements, component
+              condition and outstanding actions.
+            </li>
+          </ul>
+          <p>
+            These views may be graphical, textual or otherwise suited to their
+            users. Users should not need to understand XML, and ExoSett does not
+            prescribe a single application through which everyone must work.
+          </p>
+          <p>
+            <a href="/design/sketch/">Sketch</a> interprets a subset of the
+            information model for bootstrap and concept development. It is not a
+            general-purpose editor of authoritative Building Class or Building
+            Instance Documents. An application presenting a partial view must
+            make its limits clear and must not imply that it has performed a
+            complete conformity assessment.
           </p>
         </div>
       </section>
@@ -308,16 +458,24 @@
           <ul>
             <li>
               <a
-                href="https://github.com/ExoSett/modelling/blob/f816e9f0cd97e745b03fd8690896148b1968c5bc/docs/information-model.md"
+                href="https://github.com/ExoSett/modelling/blob/facf00de9646331e3b996c1d788f08f51c020879/docs/information-model.md"
                 >Information-model architecture</a
               >: the three document concepts, identities, responsibilities and
               revision rules.
             </li>
             <li>
               <a
-                href="https://github.com/ExoSett/modelling/blob/f816e9f0cd97e745b03fd8690896148b1968c5bc/docs/information-model-examples.md"
+                href="https://github.com/ExoSett/modelling/blob/facf00de9646331e3b996c1d788f08f51c020879/docs/information-model-examples.md"
                 >Worked examples</a
-              >: replacement, transfer, repair and design changes.
+              >: replacement, transfer, repair, installation verification and
+              changing requirements.
+            </li>
+            <li>
+              <a
+                href="https://github.com/ExoSett/modelling/blob/facf00de9646331e3b996c1d788f08f51c020879/docs/information-model-standards.md"
+                >Standards mapping</a
+              >: established standards informing further development, without
+              implying ExoSett conformity.
             </li>
             <li>
               <a

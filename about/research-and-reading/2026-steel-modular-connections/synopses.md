@@ -58,3 +58,21 @@ Lessons concern installation alignment, final restraint and load transfer, reali
 ## Points reflected on the website
 
 The source card and general research summary precede the explicitly labelled ExoSett interpretation. The container-interface explanation opens that interpretation, before the structural distinction and practical lessons. All six requested lesson areas are included. The page links the relevant design roles, pod/frame descriptions and the existing demountable-connections discussion, and makes no claim of author endorsement.
+
+## Supplementary source: Design for Disassembly Performance of Inter-Modular Connections in Modular Steel Buildings
+
+### Source
+
+- Authors: Farhan Ahmed, Michaela Gkantou and Ana Bras
+- First published online: 15 October 2026
+- Publication: ReShaping the Built Environment through Sustainability and Circularity, Lecture Notes in Civil Engineering, volume 905, pages 331–339
+- DOI and original URL: https://link.springer.com/chapter/10.1007/978-3-032-34930-9_39
+- Accessed: 7 December 2026; full open-access publisher HTML, including methodology, discussion and conclusions.
+
+### Synopsis and limitations
+
+The paper compares four conventional structural connection families using five disassembly criteria, including inspection access and assessment after removal. Its weighted ratings depend on qualitative interpretation and expert judgement, rather than demonstrating ExoSett interface performance. Concealed mechanisms can complicate inspection and release. Numerical rankings are intentionally omitted from the website. The standards cited by the paper have not been independently audited here and are not presented as ExoSett compliance claims.
+
+### ExoSett interpretation and website treatment
+
+Ease of operation should be considered separately from the ability to verify correct structural engagement and continued condition. A short supplementary section supports the existing article; no separate research entry is needed. The four design considerations on Reconfigurability are ExoSett’s synthesis, not a framework attributed to these authors. Structural acceptance remains a mandatory requirement, independent of comparative optimisation criteria.
