@@ -31,6 +31,7 @@ const navigationMenus = {
     ["Why are we here?", "/about/"],
     ["Scope and limitations", "/about/scope-and-limitations/"],
     ["Value Proposition", "/about/value-proposition/"],
+    ["Liquid Property Pools", "/about/liquid-property-pools/"],
     ["Research and Reading", "/about/research-and-reading/"],
     [
       "ExoSett and conventional modular construction",
