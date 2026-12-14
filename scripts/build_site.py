@@ -21,8 +21,11 @@ def arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def ignored(_directory: str, names: list[str]) -> set[str]:
+def ignored(directory: str, names: list[str]) -> set[str]:
     excluded = {".git", ".vscode", "_site", "__pycache__", ".DS_Store", "node_modules", "includes"}
+    # Static deployment does not process the R&R notes' published: false flag.
+    if Path(directory).is_relative_to(ROOT / "about/research-and-reading"):
+        excluded.update({"synopses.md", "README.md"})
     return set(names) & excluded
 
 

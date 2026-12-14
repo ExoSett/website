@@ -15,6 +15,13 @@ class BuildSiteTests(unittest.TestCase):
             root = Path(temporary)
             website = root / "website"
             website.mkdir()
+            reading = website / "about/research-and-reading"
+            (reading / "paper").mkdir(parents=True)
+            (reading / "README.md").write_text("Contributor notes")
+            (reading / "paper/synopses.md").write_text("Private notes")
+            (reading / "paper/index.html").write_text(
+                f"<html><body>{build_site.FOOTER_MARKER}</body></html>"
+            )
             (website / "index.html").write_text(
                 f"<html><body>{build_site.FOOTER_MARKER}</body></html>"
             )
@@ -43,6 +50,10 @@ class BuildSiteTests(unittest.TestCase):
             self.assertIn(footer, html)
             self.assertNotIn(build_site.FOOTER_MARKER, html)
             self.assertFalse((output / "includes").exists())
+            published = output / "about/research-and-reading"
+            self.assertTrue((published / "paper/index.html").is_file())
+            self.assertFalse((published / "paper/synopses.md").exists())
+            self.assertFalse((published / "README.md").exists())
             for name, content in files.items():
                 self.assertEqual(
                     (output / "design/sketch/assets" / name).read_text(), content
